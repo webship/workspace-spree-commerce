@@ -444,7 +444,6 @@ puts "products: #{Spree::Product.count}"
 puts "products named webship-test: #{Spree::Product.where("name LIKE ?", "webship-test%").count}"
 puts "variants: #{Spree::Variant.count}"
 Spree::Order.where.not(id: suite.select(:id)).group(:status).count.sort.each { |status, n| puts "orders #{status}: #{n}" }
-puts "orders of the suite: #{suite.count}"
 puts "payment methods: #{Spree::PaymentMethod.count}"
 ' ;
 }

@@ -17,7 +17,7 @@ parser.add_argument('--logs',
 parser.add_argument('--counts',
                     action='store_true',
                     default=False,
-                    help='Say what the shop holds that a test run must leave as it found it (admins, customers, products, variants, orders by status, payment methods; the orders of the suite apart), to compare test runs.')
+                    help='Say what the shop holds that a test run must leave as it found it (admins, customers, products, variants, orders by status, payment methods; the orders of the suite left out), to compare test runs.')
 parser.add_argument('-a', '--add-users',
                     action='store_true',
                     default=False,

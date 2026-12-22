@@ -295,15 +295,22 @@ puts "  the sample catalogue (#{Spree::Product.count} products), the payment met
 ' || return 1 ;
 }
 
-# The storefront's source at the pinned commit, its publishable key, and its build in a container of its own on the
-# project's network (it reads the store from the back end), which ends with the build.
-function spree_commerce_build_storefront() {
-  local project_path="$1" key pnpm_version ;
+# The storefront's source at the pinned commit, in the project's storefront/ folder. Fetched before the project
+# starts: the storefront's service mounts the folder, and a folder the container tool makes for a mount is not the
+# user's.
+function spree_commerce_fetch_storefront() {
+  local project_path="$1" ;
   if [ ! -d "${project_path}/storefront/.git" ] ; then
     git clone -q https://github.com/spree/storefront.git "${project_path}/storefront" || return 1 ;
   fi
   git -C "${project_path}/storefront" checkout -q "${SPREE_COMMERCE_STOREFRONT_COMMIT}" || return 1 ;
   mkdir -p "${project_path}/storefront/.home" ;
+}
+
+# The storefront's publishable key, and its build in a container of its own on the project's network (it reads the
+# store from the back end), which ends with the build.
+function spree_commerce_build_storefront() {
+  local project_path="$1" key pnpm_version ;
   if [ ! -s "${project_path}/storefront/.spree-key.env" ] ; then
     key="$(spree_commerce_ruby '
 store = Spree::Store.default
@@ -348,6 +355,7 @@ function spree_commerce_build() {
   ddev config --project-type=php --docroot=public --webserver-type=nginx-fpm --project-name=${PROJECT_NAME} \
     --omit-containers=db --nodejs-version=$(ddev_nodejs_version) < /dev/null || exit 1 ;
   spree_commerce_write_ddev_config "${project_path}" || exit 1 ;
+  spree_commerce_fetch_storefront "${project_path}" || { echo "The storefront's source could not be fetched." ; exit 1 ; } ;
   ddev_up start -y || exit 1 ;
   spree_commerce_wait || exit 1 ;
 

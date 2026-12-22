@@ -1,0 +1,110 @@
+{
+  "name": "@webship.co/workspace-spree-commerce",
+  "version": "1.0.0",
+  "description": "Spree Commerce for Webship Workspace: the builder (`cmd-spree-commerce-project.sh`, the open-source shop in a project of its own: the back end from its official image with its PostgreSQL and admin dashboard, and the open-source storefront built from its source; with --install the sample catalogue and the offline payment method \"Check\" on the storefront, with --add-users the default admin account) and the CLI tool (the back end's command line, a restart, the log, what it holds, the accounts) in every sites folder, the Spree Commerce step pack wired into the testing setup, and its AI items in their folders: two agents, a skill, a command and two prompts.",
+  "main": "dist/src/index.js",
+  "types": "dist/src/index.d.ts",
+  "license": "ISC",
+  "funding": {
+    "type": "individual",
+    "url": "https://webship.co/sponsor"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/webship/workspace-spree-commerce.git"
+  },
+  "files": [
+    "dist/src",
+    "ai",
+    "commands",
+    "features",
+    "scripts",
+    "testing",
+    "README.md",
+    "i18n"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "prepare": "npm run build",
+    "test": "npm run build && node --test dist/tests/*.test.js",
+    "lint": "tsc -p tsconfig.json --noEmit",
+    "i18n": "node ${WORKSPACE_APP:-node_modules/@webship.co/workspace/core/workspace-app}/i18n-extract.mts --dir ."
+  },
+  "workspacePlugin": {
+    "name": "spree-commerce",
+    "label": "Spree Commerce",
+    "summary": "A builder for the Spree Commerce open-source shop (admin dashboard and storefront, its sample catalogue, the admin account), and its tools",
+    "needs": [
+      [
+        "dev",
+        "test",
+        "sandboxes",
+        "demos"
+      ],
+      "ai-agents",
+      "ai-skills",
+      "ai-commands",
+      "ai-prompts"
+    ],
+    "commands": {
+      "types": [
+        "sites"
+      ],
+      "workspaces": [
+        "dev",
+        "test",
+        "sandboxes",
+        "demos"
+      ],
+      "files": [
+        "commands/cmd-spree-commerce-project.sh",
+        "commands/cmd-tools-spree-commerce-cli.sh"
+      ]
+    },
+    "scripts": {
+      "functions": [
+        "scripts/functions/fun-spree-commerce.sh"
+      ],
+      "args": [
+        "scripts/args/arg-spree-commerce.sh",
+        "scripts/args/arg-spree-commerce-cli.sh"
+      ],
+      "machine": [
+        "testing/site.feature"
+      ]
+    },
+    "ai": {
+      "agents": [
+        "ai/agents/spree-commerce-site-builder.md",
+        "ai/agents/spree-commerce-tester.md"
+      ],
+      "skills": [
+        "ai/skills/spree-commerce-scenarios"
+      ],
+      "commands": [
+        "ai/commands/spree-commerce-test.md"
+      ],
+      "prompts": [
+        "ai/prompts/spree-commerce-build-and-test.md",
+        "ai/prompts/spree-commerce-scenarios-for-an-area.md"
+      ]
+    },
+    "features": [
+      "features/spree-commerce.feature"
+    ],
+    "translations": {
+      "ar": "i18n/ar.json"
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@webship.co/workspace-plugin-api": "^1.0.16",
+    "typescript": "^5.9.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

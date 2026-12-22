@@ -1,0 +1,13 @@
+{
+  "--install --add-users` from a sites folder (dev, test, sandboxes, demos):": "--install --add-users` من مجلد مواقع (dev وtest وsandboxes وdemos):",
+  ".ddev.site to the storefront and https://": ".ddev.site إلى واجهة المتجر و https://",
+  "` runs the back end's command line,": "` يشغّل سطر أوامر الواجهة الخلفية،",
+  "` says what the shop is; `--rails": "` يبيّن حال المتجر؛ و`--rails",
+  "` sets up webship-js with the Spree Commerce step pack; `--run` runs the suite.": "` يُعدّ webship-js مع حزمة خطوات Spree Commerce؛ و`--run` يشغّل مجموعة الاختبارات.",
+  "`bash cmd-spree-commerce-project.sh": "`bash cmd-spree-commerce-project.sh",
+  "`bash cmd-tools-spree-commerce-cli.sh": "`bash cmd-tools-spree-commerce-cli.sh",
+  "`bash cmd-tools-testing.sh": "`bash cmd-tools-testing.sh",
+  "a DDEV project of type php with no database container of DDEV's, whose nginx sends https://": "مشروع DDEV من نوع php دون حاوية قاعدة بيانات من DDEV، يرسل خادمه nginx العنوان https://",
+  "Spree Commerce": "Spree Commerce",
+  "A builder for the Spree Commerce open-source shop (admin dashboard and storefront, its sample catalogue, the admin account), and its tools": "منشئ لمتجر Spree Commerce مفتوح المصدر (لوحة الإدارة وواجهة المتجر، وكتالوجه التجريبي، وحساب المدير)، وأدواته"
+}

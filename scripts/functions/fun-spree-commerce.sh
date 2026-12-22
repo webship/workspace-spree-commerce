@@ -445,7 +445,7 @@ puts "products named webship-test: #{Spree::Product.where("name LIKE ?", "webshi
 puts "variants: #{Spree::Variant.count}"
 Spree::Order.where.not(id: suite.select(:id)).group(:status).count.sort.each { |status, n| puts "orders #{status}: #{n}" }
 puts "payment methods: #{Spree::PaymentMethod.count}"
-' ;
+' | grep -v '^\[Spree' ;
 }
 
 # What cmd-tools-spree-commerce-cli.sh does: the first of --rails, --restart, --logs, --counts, --add-users,
